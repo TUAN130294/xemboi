@@ -1,5 +1,5 @@
 export interface TuViPalace {
-  index: number;       // 0-11
+  index: number;       // 0-11 (palace index, not hour index)
   name: string;        // Vietnamese palace name
   majorStars: { name: string; brightness: string }[];
   minorStars: { name: string; brightness: string }[];

@@ -295,10 +295,12 @@ function MysticalBackground() {
 }
 
 export default function HomePage() {
+  const [mounted, setMounted] = useState(false);
   const [showIntro, setShowIntro] = useState(true);
   const [introReady, setIntroReady] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     // Only show intro once per session
     if (sessionStorage.getItem("tarot_onboarded")) {
       setShowIntro(false);
@@ -312,6 +314,11 @@ export default function HomePage() {
     setShowIntro(false);
     sessionStorage.setItem("tarot_onboarded", "true");
   };
+
+  // Prevent hydration mismatch by waiting for client mount
+  if (!mounted) {
+    return null;
+  }
 
   if (showIntro && introReady) {
     return (

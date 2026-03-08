@@ -26,7 +26,7 @@ function formatPalaceStarsDescription(stars: { name: string; brightness: string 
  * Build a detailed Vietnamese Tử Vi interpretation prompt.
  *
  * @param dateOfBirth  ISO date string, e.g. "1995-09-16"
- * @param hourIndex    0–11 earthly-branch index
+ * @param hourIndex    0–12 earthly-branch index (13 hours including early/late Tý)
  * @param gender       'male' | 'female'
  * @param chart        Generated TuViChart
  */

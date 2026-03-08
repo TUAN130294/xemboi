@@ -12,6 +12,7 @@ type ReadingRow = {
   birth_hour_index: number;
   gender: 'male' | 'female';
   chart_data: string;
+  hour_scheme_version: number;
 };
 
 /** POST /api/tu-vi/interpret — stream Gemini AI interpretation for a Tử Vi reading via SSE */
@@ -33,7 +34,7 @@ export const POST = withAuth(async (req: AuthenticatedRequest) => {
   const db = await getD1();
 
   const raw = await db
-    .prepare('SELECT * FROM tuvi_readings WHERE id = ? AND user_id = ?')
+    .prepare('SELECT id, user_id, date_of_birth, birth_hour_index, gender, chart_data, hour_scheme_version FROM tuvi_readings WHERE id = ? AND user_id = ?')
     .bind(tuvi_reading_id, userId)
     .first();
 
@@ -43,6 +44,20 @@ export const POST = withAuth(async (req: AuthenticatedRequest) => {
 
   const reading = raw as unknown as ReadingRow;
   const chart: TuViChart = JSON.parse(reading.chart_data);
+
+  // Validate hour_scheme_version (only v2 is supported)
+  if (reading.hour_scheme_version !== 2) {
+    return NextResponse.json({ 
+      error: `Unsupported hour scheme version ${reading.hour_scheme_version}. Only version 2 is supported.` 
+    }, { status: 400 });
+  }
+  
+  // Validate hour index for v2 scheme (0-12: 13 hours including early/late Tý)
+  if (reading.birth_hour_index < 0 || reading.birth_hour_index > 12) {
+    return NextResponse.json({ 
+      error: `Invalid hour index ${reading.birth_hour_index}. Must be 0-12.` 
+    }, { status: 400 });
+  }
 
   const prompt = (mode === 'yearly')
     ? buildTuViYearlyPrompt(reading.date_of_birth, reading.birth_hour_index, reading.gender, chart)

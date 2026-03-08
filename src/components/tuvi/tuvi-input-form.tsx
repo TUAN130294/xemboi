@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { HOUR_LABELS } from '@/lib/tuvi/tuvi-palace-labels';
-import { generateTuViChart } from '@/lib/tuvi/tuvi-chart-generator';
 import { useTuViStore } from '@/stores/tuvi-store';
 
 /** Input form for Tử Vi birth data — incorporates dynamic mystical styling */
@@ -29,7 +28,8 @@ export function TuViInputForm() {
     send("SUBMIT_INPUT");
 
     try {
-      // Generate chart client-side
+      // Generate chart client-side with dynamic import to prevent SSR issues
+      const { generateTuViChart } = await import('@/lib/tuvi/tuvi-chart-generator');
       const chart = generateTuViChart(dateOfBirth, hourIndex, gender);
       setInput(dateOfBirth, hourIndex, gender, tuviMode);
       setChartData(chart);
@@ -86,7 +86,7 @@ export function TuViInputForm() {
           Ngày sinh (Dương lịch)
         </label>
         <div className="relative">
-          <div className={`absolute -inset-0.5 rounded-2xl blur-md transition-all duration-500 opacity-0 group-hover:opacity-100 ${isFocused === 'date' ? 'opacity-100' : ''}`}
+          <div className={`absolute -inset-0.5 rounded-2xl blur-md transition-all duration-500 opacity-0 group-hover:opacity-100 pointer-events-none ${isFocused === 'date' ? 'opacity-100' : ''}`}
             style={{ background: "linear-gradient(to right, rgba(212,168,83,0.3), rgba(139,92,246,0.3))" }} />
           <input
             type="date"
@@ -94,7 +94,8 @@ export function TuViInputForm() {
             style={{
               background: 'rgba(18,19,46,0.8)',
               border: `1px solid ${isFocused === 'date' ? 'rgba(212,168,83,0.5)' : 'rgba(139,92,246,0.2)'}`,
-              color: 'var(--star-100)',
+              color: '#e8e9f0',
+              colorScheme: 'dark',
               boxShadow: "inset 0 2px 10px rgba(0,0,0,0.3)"
             }}
             value={dateOfBirth}
@@ -116,7 +117,7 @@ export function TuViInputForm() {
           Giờ sinh (Âm lịch)
         </label>
         <div className="relative">
-          <div className={`absolute -inset-0.5 rounded-2xl blur-md transition-all duration-500 opacity-0 group-hover:opacity-100 ${isFocused === 'hour' ? 'opacity-100' : ''}`}
+          <div className={`absolute -inset-0.5 rounded-2xl blur-md transition-all duration-500 opacity-0 group-hover:opacity-100 pointer-events-none ${isFocused === 'hour' ? 'opacity-100' : ''}`}
             style={{ background: "linear-gradient(to right, rgba(212,168,83,0.3), rgba(139,92,246,0.3))" }} />
           <select
             className={`${inputClass} relative z-10 appearance-none`}

@@ -34,21 +34,25 @@ export const MAJOR_STAR_VI_NAMES: Record<string, string> = {
   '破军': 'Phá Quân',
 };
 
-/** 12 earthly-branch hour labels for birth hour selection (index 0–11) */
+/** 13 earthly-branch hour labels for birth hour selection (index 0–12) matching iztro timeIndex */
 export const HOUR_LABELS: { label: string; range: string }[] = [
-  { label: 'Tý',  range: '23:00–00:59' },
-  { label: 'Sửu', range: '01:00–02:59' },
-  { label: 'Dần', range: '03:00–04:59' },
-  { label: 'Mão', range: '05:00–06:59' },
-  { label: 'Thìn', range: '07:00–08:59' },
-  { label: 'Tỵ',  range: '09:00–10:59' },
-  { label: 'Ngọ', range: '11:00–12:59' },
-  { label: 'Mùi', range: '13:00–14:59' },
-  { label: 'Thân', range: '15:00–16:59' },
-  { label: 'Dậu', range: '17:00–18:59' },
-  { label: 'Tuất', range: '19:00–20:59' },
-  { label: 'Hợi', range: '21:00–22:59' },
+  { label: 'Tý (đầu)',  range: '00:00–00:59' },  // Index 0: Early Rat Hour
+  { label: 'Sửu', range: '01:00–02:59' },        // Index 1: Ox Hour
+  { label: 'Dần', range: '03:00–04:59' },        // Index 2: Tiger Hour
+  { label: 'Mão', range: '05:00–06:59' },        // Index 3: Rabbit Hour
+  { label: 'Thìn', range: '07:00–08:59' },       // Index 4: Dragon Hour
+  { label: 'Tỵ',  range: '09:00–10:59' },        // Index 5: Snake Hour
+  { label: 'Ngọ', range: '11:00–12:59' },        // Index 6: Horse Hour
+  { label: 'Mùi', range: '13:00–14:59' },        // Index 7: Goat Hour
+  { label: 'Thân', range: '15:00–16:59' },       // Index 8: Monkey Hour
+  { label: 'Dậu', range: '17:00–18:59' },        // Index 9: Rooster Hour
+  { label: 'Tuất', range: '19:00–20:59' },       // Index 10: Dog Hour
+  { label: 'Hợi', range: '21:00–22:59' },        // Index 11: Pig Hour
+  { label: 'Tý (cuối)', range: '23:00–23:59' },  // Index 12: Late Rat Hour
 ];
+
+/** Maximum valid hour index (0-based, so length - 1) */
+export const MAX_HOUR_INDEX = HOUR_LABELS.length - 1; // 12
 
 /** Five-elements class: Chinese label → Vietnamese */
 export const FIVE_ELEMENTS_VI: Record<string, string> = {
