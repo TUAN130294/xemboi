@@ -33,9 +33,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi" className="dark">
+    <html lang="vi" className="dark" suppressHydrationWarning>
       <body
         className={`${ebGaramond.variable} ${inter.variable} antialiased bg-cosmic-900 text-foreground min-h-screen`}
+        suppressHydrationWarning
       >
         <AuthProvider>
           {/* Fixed decorative background layers */}

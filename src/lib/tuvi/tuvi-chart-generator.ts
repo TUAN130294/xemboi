@@ -7,6 +7,7 @@ import {
   FIVE_ELEMENTS_VI,
 } from './tuvi-palace-labels';
 import { getNapAm } from './nap-am';
+import { parseISODate } from '@/lib/utils/date-validator';
 
 /** Minimal shape we read from iztro palace objects */
 interface IztroPalace {
@@ -41,7 +42,7 @@ function mapPalace(p: IztroPalace): TuViPalace {
  * Generate a TuViChart from solar birth date, hour index and gender.
  *
  * @param solarDate  ISO date string, e.g. "1995-09-16"
- * @param hourIndex  0–11 earthly-branch index (Tý=0 … Hợi=11)
+ * @param hourIndex  0–12 earthly-branch index (Tý đầu=0 … Tý cuối=12)
  * @param gender     'male' | 'female'
  */
 export function generateTuViChart(
@@ -51,8 +52,15 @@ export function generateTuViChart(
 ): TuViChart {
   const genderChar = gender === 'male' ? '男' : '女';
 
+  // Parse and validate ISO date with calendar correctness check
+  // This rejects impossible dates like 2023-02-31, non-leap 2023-02-29, etc.
+  const { year, month, day } = parseISODate(solarDate);
+  
+  // Convert to iztro format "2000-8-16" (no leading zeros)
+  const iztroDate = `${year}-${month}-${day}`;
+
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const astrolabe = astro.bySolar(solarDate, hourIndex, genderChar) as any;
+  const astrolabe = astro.bySolar(iztroDate, hourIndex, genderChar) as any;
 
   const rawPalaces: IztroPalace[] = astrolabe.palaces;
   const palaces = rawPalaces.map(mapPalace);
