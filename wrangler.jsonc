@@ -1,0 +1,31 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema/schema.json",
+  "name": "tarot-vn",
+  "compatibility_date": "2026-03-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": ".open-next/worker.js",
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  // D1 Database
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tarot-vn-db",
+      "database_id": "ace5d8f1-2b45-47d2-b9a3-2810ba9aef51"
+    }
+  ],
+  // R2 Bucket for card images (commented out until R2 is enabled in dashboard)
+  // "r2_buckets": [
+  //   {
+  //     "binding": "CARDS",
+  //     "bucket_name": "tarot-vn-cards"
+  //   }
+  // ],
+  // Environment variables (secrets set via `wrangler secret put`)
+  "vars": {
+    "NEXT_PUBLIC_SUPABASE_URL": "",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": ""
+  }
+}
