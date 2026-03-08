@@ -16,11 +16,11 @@ export async function getGeminiModel() {
 
   const genAI = new GoogleGenerativeAI(apiKey);
   return genAI.getGenerativeModel({
-    model: 'gemini-2.5-flash-preview-05-20',
+    model: 'gemini-2.5-flash',
     generationConfig: {
       temperature: 0.7,
       topP: 0.95,
-      maxOutputTokens: 65536,
+      maxOutputTokens: 8192,
     },
   });
 }
